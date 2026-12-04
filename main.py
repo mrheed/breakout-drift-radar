@@ -1,4 +1,4 @@
-import json,math,glob
+import json,math,os
 L=math.log
 def med(a):a=sorted(a);n=len(a);return(a[n//2]+a[(n-1)//2])/2
 def slope(y):
@@ -16,4 +16,6 @@ W=[-0.66,0.18,-0.526,2.4,1.19,0.624,-1.87,8.17,0.493,0.649,12.6,0.209,1.75,-1.84
 def rank(G,W=W):
  D=drift(G);E=[g for g in G if g['visits']<25e3];E.sort(key=lambda g:-sum(a*b for a,b in zip(W,feats(g,D))))
  return[g['id']for g in E][:0 if D<-.017 else 3 if D<-.001 else 5 if D<.015 else 10]
-for f in glob.glob('/input/*.in'):open('/output/'+f[7:-3]+'.out','w').write(json.dumps({'ranked':rank(json.load(open(f))['games'])}))
+e=os.environ.get;I=e('MAKEFUN_INPUT_DIR','/input');O=e('MAKEFUN_OUTPUT_DIR','/output')
+for f in os.listdir(I):
+ if f.endswith('.in'):open(O+'/'+f[:-3]+'.out','w').write(json.dumps({'ranked':rank(json.load(open(I+'/'+f))['games'])}))
